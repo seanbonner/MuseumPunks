@@ -92,11 +92,9 @@ layout: layouts/base.njk
         <div class="punk-single__fact">
           <dt>V1 held by institution:</dt>
           <dd>
-            {% if v1_held %}
-              Yes{% if v1_wrapped %} (wrapped){% else %} (unwrapped){% endif %}
-            {% else %}
-              No{% if v1_wrapped %} (wrapped){% else %} (unwrapped){% endif %}
-            {% endif %}
+            {% if v1_held %}Yes{% else %}No{% endif %} &middot; {% if v1_wrapped %}wrapped{% else %}unwrapped{% endif %}
+            {% set osContract = site.v1WrappedContract if v1_wrapped else site.v1UnwrappedContract %}
+            <span class="punk-single__v1links">[<a href="{{ site.openseaItemBase }}{{ osContract }}/{{ punkNum }}">os</a> | <a href="{{ site.punksMarketBase }}{{ punkNum }}">pm</a> | <a href="{{ site.v1cryptopunksBase }}{{ punkNum }}">v1c</a>]</span>
           </dd>
         </div>
       </dl>
